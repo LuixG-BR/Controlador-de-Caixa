@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from database import SessionLocal
+from database import get_db
 from modules.usuario import model
 from modules.usuario.schema import UsuarioCreate, UsuarioResponse, UsuarioStatus, UsuarioMeResponse, UsuarioListResponse
 from modules.usuario.service import UsuarioService
@@ -14,17 +14,6 @@ router = APIRouter(
     tags=["Usuários"]
 )
 
-
-def get_db():
-
-    db = SessionLocal()
-
-    try:
-        yield db
-
-    finally:
-        db.close()
-        
 
 @router.get("/", response_model=list[UsuarioListResponse])
 def listar_usuarios(

@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 import models
 
-from database import SessionLocal
+from database import get_db
 
 from security import (
     verificar_senha,
@@ -16,17 +16,6 @@ router = APIRouter(
     prefix="/auth",
     tags=["Login"]
 )
-
-def get_db():
-
-    db = SessionLocal()
-
-    try:
-        yield db
-
-    finally:
-        db.close()
-
 
 @router.post("/login")
 def login(
