@@ -4,8 +4,8 @@ from typing import Optional
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from database import SessionLocal
-from dependencies import usuario_logado
+from core.database import get_db
+from core.dependencies import usuario_logado
 
 from modules.relatorio.schema import RelatorioResponse
 from modules.relatorio.service import RelatorioService
@@ -14,16 +14,6 @@ router = APIRouter(
     prefix="/relatorios",
     tags=["Relatórios"]
 )
-
-
-def get_db():
-
-    db = SessionLocal()
-
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @router.get("/", response_model=RelatorioResponse)

@@ -1,30 +1,19 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from database import SessionLocal
+from core.database import get_db
 from modules.usuario import model
 from modules.usuario.schema import UsuarioCreate, UsuarioResponse, UsuarioStatus, UsuarioMeResponse, UsuarioListResponse
 from modules.usuario.service import UsuarioService
 
-from dependencies import usuario_logado, verificar_permissao
-from security import criar_hash_senha
+from core.dependencies import usuario_logado, verificar_permissao
+from core.security import criar_hash_senha
 
 router = APIRouter(
     prefix="/usuarios",
     tags=["Usuários"]
 )
 
-
-def get_db():
-
-    db = SessionLocal()
-
-    try:
-        yield db
-
-    finally:
-        db.close()
-        
 
 @router.get("/", response_model=list[UsuarioListResponse])
 def listar_usuarios(

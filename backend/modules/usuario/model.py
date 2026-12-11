@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, Boolean, Text, ForeignKey
 from sqlalchemy.orm import relationship
 
-from database import Base
+from core.database import Base
 
 class Usuario(Base):
 
@@ -69,3 +69,32 @@ class Usuario(Base):
     "Lancamento",
     back_populates="usuario"
 )
+
+
+class PerfilAcesso(Base):
+
+    __tablename__ = "perfil_acesso"
+
+
+    id_perfil = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+
+    nome = Column(
+        String(50),
+        nullable=False
+    )
+
+
+    descricao = Column(
+        Text
+    )
+
+
+    usuarios = relationship(
+        "Usuario",
+        back_populates="perfil"
+    )

@@ -39,8 +39,8 @@ O **Controlador de Caixa** centraliza a gestão financeira de congregações. A 
 ```text
 controlador-de-caixa/
 ├── backend/                 # API FastAPI e regras de negócio
-│   ├── modules/             # Usuários, congregações, lançamentos e relatórios
-│   ├── routes/              # Rotas de autenticação
+│   ├── core/                # Banco de dados, segurança e permissões
+│   ├── modules/             # Login, usuários, congregações, lançamentos e relatórios
 │   ├── main.py              # Ponto de entrada da API
 │   ├── requirements.txt     # Dependências Python
 │   └── render.yaml          # Configuração de deploy no Render

@@ -1,28 +1,15 @@
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
-from jose import jwt, JWTError
 
-from database import SessionLocal
+from core.database import get_db
 from modules.usuario import model
 from sqlalchemy.orm import Session
-from security import verificar_token
-
-from security import SECRET_KEY, ALGORITHM
+from core.security import verificar_token
 
 
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/auth/login"
 )
-
-def get_db():
-
-    db = SessionLocal()
-
-    try:
-        yield db
-
-    finally:
-        db.close()
 
 def usuario_logado(
     token: str = Depends(oauth2_scheme),

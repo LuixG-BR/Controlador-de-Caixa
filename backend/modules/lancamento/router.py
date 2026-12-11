@@ -5,29 +5,15 @@ from datetime import date
 from typing import Optional
 from fastapi import Query
 
-from database import SessionLocal
+from core.database import get_db
 from modules.lancamento import model
 from modules.lancamento.schema import (LancamentoCreate, LancamentoResponse)
-from dependencies import (usuario_logado,verificar_permissao)
-
-from typing import Optional
+from core.dependencies import (usuario_logado,verificar_permissao)
 
 router = APIRouter(
     prefix="/lancamentos",
     tags=["Lançamentos"]
 )
-
-def get_db():
-
-    db = SessionLocal()
-
-    try:
-
-        yield db
-
-    finally:
-
-        db.close()
 
 @router.get("/")
 def listar_lancamentos(

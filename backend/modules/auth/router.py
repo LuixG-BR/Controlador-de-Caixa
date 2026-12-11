@@ -2,11 +2,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
-import models
+from core.database import get_db
+from modules.usuario import model
 
-from database import SessionLocal
-
-from security import (
+from core.security import (
     verificar_senha,
     criar_token
 )
@@ -17,17 +16,6 @@ router = APIRouter(
     tags=["Login"]
 )
 
-def get_db():
-
-    db = SessionLocal()
-
-    try:
-        yield db
-
-    finally:
-        db.close()
-
-
 @router.post("/login")
 def login(
     dados: OAuth2PasswordRequestForm = Depends(),
@@ -36,9 +24,9 @@ def login(
 ):
 
     usuario = (
-        db.query(models.Usuario)
+        db.query(model.Usuario)
         .filter(
-            models.Usuario.login == dados.username
+            model.Usuario.login == dados.username
         )
         .first()
     )
