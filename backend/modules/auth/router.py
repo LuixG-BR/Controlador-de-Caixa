@@ -2,9 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
-import models
-
 from database import get_db
+from modules.usuario import model
 
 from security import (
     verificar_senha,
@@ -25,9 +24,9 @@ def login(
 ):
 
     usuario = (
-        db.query(models.Usuario)
+        db.query(model.Usuario)
         .filter(
-            models.Usuario.login == dados.username
+            model.Usuario.login == dados.username
         )
         .first()
     )

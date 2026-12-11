@@ -1,12 +1,11 @@
 from fastapi import FastAPI
 
-import models
 
 from modules.usuario import router as usuarios
 from modules.congregacao import router as congregacoes
 from modules.lancamento import router as lancamentos
 from modules.relatorio import router as relatorio
-from routes import auth
+from modules.auth import router as auth
 
 from fastapi.middleware.cors import CORSMiddleware
 
