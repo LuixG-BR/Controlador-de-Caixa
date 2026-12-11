@@ -201,7 +201,7 @@ def editar_lancamento(
     id_lancamento:int,
     dados:LancamentoCreate,
     db:Session = Depends(get_db),
-    usuario = Depends(usuario_logado)):
+    usuario = Depends(verificar_permissao([1, 2]))):
     
     if usuario["id_perfil"] != 1:
         lancamento = db.query(
@@ -236,15 +236,13 @@ def editar_lancamento(
 
     return lancamento
 
-# EXCLUIR (vamos manter protegido)
-# somente administrador
 
 @router.delete("/{id_lancamento}")
 def deletar_lancamento(
     id_lancamento:int,
     db:Session = Depends(get_db),
 
-    usuario = Depends(usuario_logado)):
+    usuario = Depends(verificar_permissao([1, 2]))):
     
     if usuario["id_perfil"] != 1:
         lancamento = db.query(
