@@ -89,10 +89,17 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Crie `backend/.env` com a URL de conexão do PostgreSQL:
+Crie `backend/.env` com a URL de conexão do PostgreSQL e a chave usada para assinar os tokens:
 
 ```env
 DATABASE_URL=postgresql://USUARIO:SENHA@HOST:5432/NOME_DO_BANCO
+SECRET_KEY=COLE_AQUI_A_CHAVE_GERADA
+```
+
+Gere uma chave diferente para cada ambiente e nunca a envie ao Git:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
 Em seguida, inicie a API:
@@ -133,7 +140,7 @@ As rotas protegidas devem receber o cabeçalho `Authorization: Bearer <token>`.
 
 ### Backend — Render
 
-Crie um **Web Service** no Render a partir deste repositório e defina `backend` como diretório raiz. A configuração em [`backend/render.yaml`](backend/render.yaml) instala as dependências e inicia a API com Uvicorn. Cadastre também a variável de ambiente `DATABASE_URL` no painel do Render.
+Crie um **Web Service** no Render a partir deste repositório e defina `backend` como diretório raiz. A configuração em [`backend/render.yaml`](backend/render.yaml) instala as dependências e inicia a API com Uvicorn. Cadastre também as variáveis de ambiente `DATABASE_URL` e `SECRET_KEY` no painel do Render.
 
 ### Frontend — Vercel
 
