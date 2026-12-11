@@ -10,8 +10,6 @@ from modules.lancamento import model
 from modules.lancamento.schema import (LancamentoCreate, LancamentoResponse)
 from dependencies import (usuario_logado,verificar_permissao)
 
-from typing import Optional
-
 router = APIRouter(
     prefix="/lancamentos",
     tags=["Lançamentos"]

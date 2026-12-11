@@ -1,6 +1,5 @@
 from fastapi import FastAPI
 
-from database import engine, Base
 import models
 
 from modules.usuario import router as usuarios
