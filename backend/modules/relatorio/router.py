@@ -4,8 +4,8 @@ from typing import Optional
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from database import get_db
-from dependencies import usuario_logado
+from core.database import get_db
+from core.dependencies import usuario_logado
 
 from modules.relatorio.schema import RelatorioResponse
 from modules.relatorio.service import RelatorioService

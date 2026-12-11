@@ -1,10 +1,10 @@
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 
-from database import get_db
+from core.database import get_db
 from modules.usuario import model
 from sqlalchemy.orm import Session
-from security import verificar_token
+from core.security import verificar_token
 
 
 oauth2_scheme = OAuth2PasswordBearer(
