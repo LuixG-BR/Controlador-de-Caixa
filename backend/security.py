@@ -1,10 +1,21 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import HTTPException
 from passlib.context import CryptContext
 from jose import jwt, JWTError
 from datetime import datetime, timedelta
 
 
-SECRET_KEY = "controlador-caixa-chave-secreta"
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY or len(SECRET_KEY) < 32:
+    raise RuntimeError(
+        "Defina a variável de ambiente SECRET_KEY com pelo menos 32 caracteres."
+    )
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
