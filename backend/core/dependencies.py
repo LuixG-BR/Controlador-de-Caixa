@@ -35,7 +35,12 @@ def usuario_logado(
             status_code=403,
             detail="Usuário desativado."
         )
-    return payload
+        
+    return {
+        "id_usuario": usuario_db.id_usuario,
+        "id_perfil": usuario_db.id_perfil,
+        "id_congregacao": usuario_db.id_congregacao
+    }
         
 def verificar_permissao(perfis_permitidos: list[int]):
 
