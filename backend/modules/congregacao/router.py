@@ -4,13 +4,15 @@ from sqlalchemy.orm import Session
 from core.database import get_db
 from modules.congregacao import model
 from modules.congregacao.schema import (CongregacaoCreate, CongregacaoResponse, CongregacaoStatus)
-from core.dependencies import verificar_permissao
+from core.dependencies import verificar_permissao, usuario_logado
 
 router = APIRouter(prefix="/congregacao", tags=["Congregação"])
 
 # LISTAR
 @router.get("/", response_model=list[CongregacaoResponse])
-def listar(db: Session = Depends(get_db)):
+def listar(
+    db: Session = Depends(get_db),
+    usuario = Depends(verificar_permissao([1]))):
     
     return db.query(
         model.Congregacao
@@ -21,7 +23,7 @@ def listar(db: Session = Depends(get_db)):
 def criar(
     dados: CongregacaoCreate,
     db: Session = Depends(get_db),
-    usuario = Depends(verificar_permissao([1]))):
+    usuario = Depends(usuario_logado)):
 
     nova = model.Congregacao(
         nome=dados.nome,
