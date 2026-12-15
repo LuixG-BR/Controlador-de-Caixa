@@ -12,7 +12,7 @@ router = APIRouter(prefix="/congregacao", tags=["Congregação"])
 @router.get("/", response_model=list[CongregacaoResponse])
 def listar(
     db: Session = Depends(get_db),
-    usuario = Depends(verificar_permissao([1]))):
+    usuario = Depends(usuario_logado)):
     
     return db.query(
         model.Congregacao
@@ -23,7 +23,7 @@ def listar(
 def criar(
     dados: CongregacaoCreate,
     db: Session = Depends(get_db),
-    usuario = Depends(usuario_logado)):
+    usuario = Depends(verificar_permissao([1]))):
 
     nova = model.Congregacao(
         nome=dados.nome,
