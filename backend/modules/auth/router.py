@@ -7,8 +7,11 @@ from modules.usuario import model
 
 from core.security import (
     verificar_senha,
+    criar_hash_senha,
     criar_token
 )
+
+HASH_FALSO = criar_hash_senha("senha-que-nao-existe")
 
 
 router = APIRouter(
@@ -31,23 +34,15 @@ def login(
         .first()
     )
 
-
-    if not usuario:
-
-        raise HTTPException(
-            status_code=401,
-            detail="Usuário inválido"
-        )
-
-
-    if not verificar_senha(
+    senha_correta = verificar_senha(
         dados.password,
-        usuario.senha
-    ):
+        usuario.senha if usuario else HASH_FALSO
+    )
 
+    if not usuario or not senha_correta:
         raise HTTPException(
             status_code=401,
-            detail="Senha inválida"
+            detail="Usuário ou senha inválidos."
         )
     
     if not usuario.status:
