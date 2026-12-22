@@ -1,13 +1,14 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from datetime import date
 from decimal import Decimal
+from typing import Literal
 
 class LancamentoCreate(BaseModel):
 
-    tipo: str
-    categoria: str
-    descricao: str | None = None
-    valor: Decimal
+    tipo: Literal["credito", "debito"]
+    categoria: str = Field(min_length=1, max_length=100)
+    descricao: str | None = Field(default=None, max_length=255)
+    valor: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
     data: date
     id_congregacao: int | None = None
 
